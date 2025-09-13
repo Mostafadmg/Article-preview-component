@@ -1,0 +1,364 @@
+/* ===============================
+   RESET & BASE STYLES
+   =============================== */
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #ecf2f8;
+  font-family: "Manrope", sans-serif;
+}
+
+/* ===============================
+   CONTAINER & LAYOUT
+   =============================== */
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-inline: 2rem;
+  width: clamp(375px, 80vw, 450px);
+
+  /* ✅ Add smooth transitions for all changing properties */
+  transition: width 0.3s ease, min-height 0.3s ease, grid-template-columns 0.3s ease,
+    border-radius 0.3s ease, padding 0.3s ease;
+}
+
+.content {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  background: #fff;
+  border-radius: 0 0 0.625rem 0.625rem;
+}
+
+/* ===============================
+   IMAGE
+   =============================== */
+.drawers {
+  width: 100%;
+  border-radius: 0.625rem 0.625rem 0 0;
+}
+
+/* ===============================
+   TEXT CONTENT
+   =============================== */
+.text {
+  display: flex;
+  padding: 2rem 2rem 1rem 2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.text h2 {
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 130%;
+  letter-spacing: 0.01563rem;
+  color: #48556a;
+}
+
+.text p {
+  color: #6e8098;
+  font-family: Manrope;
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 140%;
+  letter-spacing: 0.001rem;
+}
+
+/* ===============================
+   AUTHOR SECTION (btns container)
+   =============================== */
+.btns {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  gap: 4rem;
+  width: 100%;
+  position: relative;
+}
+
+/* ===============================
+   PROFILE SECTION
+   =============================== */
+.profile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.profile-img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 2.5rem;
+}
+
+.name-date {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 140%;
+  letter-spacing: 0.001rem;
+  color: #48556a;
+}
+
+.date {
+  color: #9daec2;
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 140%;
+  letter-spacing: 0.001rem;
+}
+
+/* ===============================
+   SHARE BUTTON STATES
+   =============================== */
+#svg-btn {
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  z-index: 3;
+  position: relative;
+  padding: 0;
+}
+
+.share-btn svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* Smooth transitions for all states */
+.share-btn svg circle,
+.share-btn svg path {
+  transition: fill 0.3s ease;
+}
+
+/* DEFAULT STATE - When socials are HIDDEN */
+.share-btn:not(.active) svg circle {
+  fill: #ecf2f8; /* Light background */
+}
+
+.share-btn:not(.active) svg path {
+  fill: #6e8098; /* Dark arrow */
+}
+
+/* HOVER STATE - When socials are HIDDEN */
+.share-btn:not(.active):hover svg circle {
+  fill: #48556a; /* Dark background */
+}
+
+.share-btn:not(.active):hover svg path {
+  fill: #fff; /* White arrow */
+}
+
+/* ACTIVE STATE - When socials are VISIBLE */
+.share-btn.active svg circle {
+  fill: #979fac82; /* Dark background */
+}
+
+.share-btn.active svg path {
+  fill: #fff; /* White arrow */
+}
+
+/* HOVER STATE - When socials are VISIBLE (optional flip back) */
+.share-btn.active:hover svg circle {
+  fill: #ececed76; /* Light background */
+}
+
+.share-btn.active:hover svg path {
+  fill: #6e8098; /* Dark arrow */
+}
+
+/* ===============================
+   SOCIAL SHARE PANEL
+   =============================== */
+/* .socials {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #48556a;
+  border-radius: 0 0 0.625rem 0.625rem;
+  padding: 1rem 2rem;
+} */
+/* ===============================
+   SOCIAL SHARE PANEL (ANIMATED)
+   =============================== */
+.socials {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #48556a;
+  border-radius: 0 0 0.625rem 0.625rem;
+  padding: 1rem 2rem;
+
+  /* Start collapsed */
+  transform: scale(0);
+  transform-origin: bottom right; /* 👈 anchor in bottom-right */
+  opacity: 0;
+  transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+/* When visible */
+.socials.show {
+  transform: scale(1);
+  opacity: 1;
+  visibility: visible;
+}
+
+.social-icons {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.wrapper span {
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 140%;
+  letter-spacing: 0.20313rem;
+  color: #9daec2;
+}
+
+.icons {
+  transition: transform 0.3s ease;
+}
+
+.icons:hover {
+  transform: translateY(-2px);
+}
+
+/* ===============================
+   UTILITY CLASSES
+   =============================== */
+/* .hidden {
+  display: none;
+} */
+
+/* ===============================
+   FOOTER
+   =============================== */
+footer {
+  margin-top: 5rem;
+  text-decoration: none;
+}
+
+footer a {
+  color: #494d55f5;
+  text-decoration: none;
+  font-style: bold;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 48rem) {
+  .container {
+    display: grid;
+    grid-template-columns: 17.57675rem 1fr;
+    grid-row: 1;
+    width: clamp(40rem, 90vw, 53rem);
+    height: auto;
+    min-height: 21.625rem;
+    border-radius: 0.625rem;
+    padding-inline: 3rem;
+  }
+  .content {
+    border-radius: 0 0.625rem 0.625rem 0;
+
+    width: 100%;
+    height: 100%;
+  }
+  .drawers {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 0.625rem 0 0 0.625rem;
+    object-position: left;
+    object-fit: cover;
+    object-position: 0% left;
+  }
+  .socials {
+    border-radius: 0 0 0 0;
+    inset: auto;
+    top: -5rem;
+    right: -75px;
+    border-radius: 0.625rem;
+    width: 250px;
+    transition: right 0.1s ease;
+    height: 4.1875rem;
+    padding: 1.125rem 2.375rem;
+    transition: transform 0.5s ease, opacity 0.3s ease;
+    transform-origin: bottom;
+  }
+  .socials::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) rotate(180deg);
+    width: 0px;
+    height: 0px;
+    border-style: solid;
+    border-width: 0 15px 15px 15px;
+    border-color: transparent transparent #48556a transparent;
+  }
+
+  footer {
+    grid-column: 1 / -1; /* ✅ Spans both columns */
+    grid-row: 2;
+    text-align: center; /* ✅ Center the text */
+  }
+  .wrapper {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1000px) {
+  .socials {
+    width: 280px;
+    right: -89px;
+  }
+}
